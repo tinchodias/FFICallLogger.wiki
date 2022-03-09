@@ -1,0 +1,80 @@
+Welcome to the FFICallLogger wiki!
+
+## Low-Level
+
+This tool is based on the fact that normally all FFI calls pass via this method: `TFSameThreadCall>>executeOn:withArguments:`. This tool instruments such method to emit a Beacon signal on each FFI call.
+All running loggers for that signal can record it.
+Following sections show provided UIs for these recordings.
+
+
+## Just-from-Workspace UI:
+
+Instrument the FFI calls with:
+```
+TFLCallLogger install.
+```
+
+There is a singleton logger instance. Access it via:
+```
+TFLCallLogger instance
+```
+
+The signals are emitted but only recorded when the logger is started. Control this state with:
+```
+TFLCallLogger start.
+TFLCallLogger stop.
+```
+
+The logger has a circular collection that discards old signals when is full and new signals are recorded.
+Use `TFLCallLogger instance entryCount: 20000` to change the limit.
+
+The singleton instance can be nil-ed via:
+```
+TFLCallLogger resetInstance.
+```
+
+Note: The singleton is handy but `TFLCallLogger new` is available to use.
+
+
+## Call Logger Spec UI
+
+The more elaborated UI can be opened with: `TFLMainPresenter open`
+
+Make sure you click on "install" button in the toolbar and then click on "Start".
+
+The recorded calls will start to appear on the bottom left table.
+
+User can right-click on a call to perform several actions.
+One of the is filtering, which can be useful since Pharo makes calls very frequently to SDL2, Freetype and Cairo and user might not be interested in all of them.
+
+When user left-clicks on a call in the table, the call stack the led to that call appears at the right.
+
+
+## Call per Second
+
+The `TFLCallsPerSecondTracer` is a tool that, when running, it clears `Transcript` each second and prints a table with the FFI calls called in last second, with frequency. Example:
+
+```
+| #                 | calls/s |
+|-------------------|---------|
+| SDL_GetWindowSize |  647.35 |
+| SDL_PollEvent     |  175.82 |
+| SDL_GetModState   |   19.98 |
+| SDL_RenderPresent |    5.99 |
+| SDL_RenderCopy    |    5.99 |
+| SDL_LockTexture   |    3.00 |
+| SDL_UnlockTexture |    3.00 |
+| SDL_GetMouseState |    2.00 |
+| SDL_FreeCursor    |    1.00 |
+| SDL_SetCursor     |    1.00 |
+| SDL_CreateCursor  |    1.00 |
+```
+
+Open `Transcript` and evaluate:
+```
+t := TFLCallsPerSecondTracer new.
+t start.
+```
+When you are done, evaluate `t stop.`
+
+
