@@ -1,4 +1,4 @@
-Welcome to the FFI Call Logger wiki!
+Welcome to the FFI Call Logger wiki.
 
 This project gathers several tools, all of them are based on the fact that *normally* all FFI calls pass via this method: `TFSameThreadCall>>executeOn:withArguments:`. This tool instruments such method to emit a Beacon signal on each FFI call.
 All running loggers for that signal can record it.
@@ -6,18 +6,7 @@ Following sections show provided UIs for these recordings.
 
 Note: this was not still developed nor tested for FFI calls from other than `TFSameThreadCall`.
 
-# Install
-
-Evaluate in Pharo 9 or 10:
-
-~~~Smalltalk
-Metacello new
-    baseline: 'FFICallLogger';
-    repository: 'github://tinchodias/FFICallLogger';
-    load.
-~~~
-
-
+---
 
 # Call Logger
 
@@ -68,6 +57,7 @@ One of the is filtering, which can be useful since Pharo makes calls very freque
 
 When user left-clicks on a call in the table, the call stack the led to that call appears at the right.
 
+---
 
 # Call per Second
 
@@ -96,6 +86,7 @@ t start.
 ```
 When you are done, evaluate `t stop.`
 
+---
 
 # Session calls
 
@@ -109,3 +100,15 @@ Easy Steps to use it:
 4. Paste and execute it on the terminal.
 5. Check a file that is created on the current working directory, with the recorded calls.
 
+---
+
+# Install
+
+Evaluate in Pharo 9 or 10:
+
+~~~Smalltalk
+Metacello new
+    baseline: 'FFICallLogger';
+    repository: 'github://tinchodias/FFICallLogger';
+    load.
+~~~
