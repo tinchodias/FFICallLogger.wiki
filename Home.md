@@ -1,10 +1,10 @@
 Welcome to the FFI Call Logger wiki!
 
-This project gathers several tools.
-
-This toolset is based on the fact that *normally* all FFI calls pass via this method: `TFSameThreadCall>>executeOn:withArguments:`. This tool instruments such method to emit a Beacon signal on each FFI call.
+This project gathers several tools, all of them are based on the fact that *normally* all FFI calls pass via this method: `TFSameThreadCall>>executeOn:withArguments:`. This tool instruments such method to emit a Beacon signal on each FFI call.
 All running loggers for that signal can record it.
 Following sections show provided UIs for these recordings.
+
+Note: this was not still developed nor tested for FFI calls from other than `TFSameThreadCall`.
 
 
 # Call Logger
