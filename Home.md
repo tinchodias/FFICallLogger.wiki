@@ -6,6 +6,18 @@ Following sections show provided UIs for these recordings.
 
 Note: this was not still developed nor tested for FFI calls from other than `TFSameThreadCall`.
 
+# Install
+
+Evaluate in Pharo 9 or 10:
+
+~~~Smalltalk
+Metacello new
+    baseline: 'FFICallLogger';
+    repository: 'github://tinchodias/FFICallLogger';
+    load.
+~~~
+
+
 
 # Call Logger
 
