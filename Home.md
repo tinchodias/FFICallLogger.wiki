@@ -1,10 +1,15 @@
-Welcome to the FFICallLogger wiki!
+Welcome to the FFI Call Logger wiki!
 
-## Low-Level
+This project gathers several tools.
 
-This tool is based on the fact that normally all FFI calls pass via this method: `TFSameThreadCall>>executeOn:withArguments:`. This tool instruments such method to emit a Beacon signal on each FFI call.
+This toolset is based on the fact that *normally* all FFI calls pass via this method: `TFSameThreadCall>>executeOn:withArguments:`. This tool instruments such method to emit a Beacon signal on each FFI call.
 All running loggers for that signal can record it.
 Following sections show provided UIs for these recordings.
+
+
+# Call Logger
+
+The call logger is a tool that records all calls that are not filtered. More detailed explanation below.
 
 
 ## Just-from-Workspace UI:
@@ -35,6 +40,8 @@ TFLCallLogger resetInstance.
 
 Note: The singleton is handy but `TFLCallLogger new` is available to use.
 
+Check the filters protocol that allow avoid recording unwanted calls.
+
 
 ## Call Logger Spec UI
 
@@ -50,7 +57,7 @@ One of the is filtering, which can be useful since Pharo makes calls very freque
 When user left-clicks on a call in the table, the call stack the led to that call appears at the right.
 
 
-## Call per Second
+# Call per Second
 
 The `TFLCallsPerSecondTracer` is a tool that, when running, it clears `Transcript` each second and prints a table with the FFI calls called in last second, with frequency. Example:
 
@@ -77,4 +84,16 @@ t start.
 ```
 When you are done, evaluate `t stop.`
 
+
+# Session calls
+
+There is a tool that's specialized to debug FFI calls since image startup.
+
+Easy Steps to use it:
+
+1. Open a terminal,
+2. Evaluate `TFLSessionCallsLogger prepareAndQuit` to start recording and quit the image. 
+3. Copy the pharo-ui command written on stdout.
+4. Paste and execute it on the terminal.
+5. Check a file that is created on the current working directory, with the recorded calls.
 
