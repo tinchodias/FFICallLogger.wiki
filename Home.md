@@ -1,8 +1,9 @@
 Welcome to the FFI Call Logger wiki.
 
-This project gathers several tools, all of them are based on the fact that *normally* all FFI calls pass via this method: `TFSameThreadCall>>executeOn:withArguments:`. This tool instruments such method to emit a Beacon signal on each FFI call.
-All running loggers for that signal can record it.
-Following sections show provided UIs for these recordings.
+This project gathers several tools, all of them are based on the fact that FFI calls execute this method: `TFSameThreadCall>>executeOn:withArguments:`. 
+This project instruments such method to emit a Beacon signal on each FFI call.
+All running Beacon loggers for that signal can record it.
+Following sections show provided tools (or UIs) for watching these recordings.
 
 Note: this was not still developed nor tested for FFI calls from other than `TFSameThreadCall`.
 
@@ -17,12 +18,12 @@ The call logger is a tool that records all calls that are not filtered. More det
 
 Instrument the FFI calls with:
 ```
-TFLCallLogger install.
+TFLSignal install.
 ```
 
 There is a singleton logger instance. Access it via:
 ```
-TFLCallLogger instance
+TFLCallLogger instance.
 ```
 
 The signals are emitted but only recorded when the logger is started. Control this state with:
@@ -41,19 +42,19 @@ TFLCallLogger resetInstance.
 
 Note: The singleton is handy but `TFLCallLogger new` is available to use.
 
-Check the filters protocol that allow avoid recording unwanted calls.
+Check the filters protocol that allow avoiding record unwanted calls.
 
 
 ## Call Logger Spec UI
 
-The more elaborated UI can be opened with: `TFLMainPresenter open`
+This is our most elaborated UI. It can be opened with: `TFLMainPresenter open`.
 
-Make sure you click on "install" button in the toolbar and then click on "Start".
+Make sure you click on "Install" button in the toolbar, and then click on "Start".
 
 The recorded calls will start to appear on the bottom left table.
 
 User can right-click on a call to perform several actions.
-One of the is filtering, which can be useful since Pharo makes calls very frequently to SDL2, Freetype and Cairo and user might not be interested in all of them.
+One of them is filtering, which can be useful since Pharo makes calls very frequently to SDL2, Freetype and Cairo and user might not be interested in all of them.
 
 When user left-clicks on a call in the table, the call stack the led to that call appears at the right.
 
