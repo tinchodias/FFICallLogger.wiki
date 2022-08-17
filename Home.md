@@ -106,7 +106,7 @@ Easy Steps to use it:
 
 # Install
 
-Evaluate in Pharo 9 or 10:
+Evaluate in Pharo 9, 10 or 11:
 
 ~~~Smalltalk
 Metacello new
