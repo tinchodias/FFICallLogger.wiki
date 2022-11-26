@@ -92,15 +92,16 @@ When you are done, evaluate `t stop.`
 
 # Session calls
 
-There is a tool that's specialized to debug FFI calls since image startup.
+There is a tool to list the FFI calls performed on image startup.
 
-Easy Steps to use it:
+Easy steps to use it:
 
-1. Open a terminal,
-2. Evaluate `TFLSessionCallsLogger prepareAndQuit` to start recording and quit the image. 
-3. Copy the pharo-ui command written on stdout.
-4. Paste and execute it on the terminal.
-5. Check a file that is created on the current working directory, with the recorded calls.
+1. Open the Pharo image from a terminal.
+2. Customize `TFLSessionCallsLogger class>>#script` and `TFLSessionCallsLogger>>#shouldLog:`.
+3. Evaluate `TFLSessionCallsLogger prepareAndQuit` to start recording and quit the image. 
+4. Copy the `pharo-ui` command written on stdout.
+5. Paste and execute it on the terminal.
+6. Check a file that is created on the current working directory, with the recorded calls.
 
 ---
 
