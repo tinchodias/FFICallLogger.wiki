@@ -1,12 +1,12 @@
 Welcome to the FFI Call Logger wiki.
 
-This project gathers several tools, all of them are based on the fact that FFI calls execute this method: `TFSameThreadCall>>executeOn:withArguments:`. 
-This project instruments such method to emit a Beacon signal on each FFI call.
+This project gathers several tools, all of them are based on the fact that FFI calls execute this method: `TFSameThreadRunner>>#invokeFunction:withArguments:`. 
+This project instruments such method using Reflectivity metalink to emit a Beacon signal on each FFI call.
 All running Beacon loggers for that signal can record it.
 
 Following sections show provided tools (or UIs) for watching these recordings.
 
-Note: this was not still developed nor tested for FFI calls from other than `TFSameThreadCall`.
+Note: for the moment this is only implemented for `TFSameThreadRunner`.
 
 ---
 
@@ -106,7 +106,7 @@ Easy Steps to use it:
 
 # Install
 
-Evaluate in Pharo 9, 10 or 11:
+Evaluate in Pharo 10 or 11:
 
 ~~~Smalltalk
 Metacello new
