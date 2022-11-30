@@ -59,6 +59,8 @@ One of them is filtering, which can be useful since Pharo makes calls very frequ
 
 When user left-clicks on a call in the table, the call stack the led to that call appears at the right.
 
+<img width="572" alt="main_" src="https://user-images.githubusercontent.com/3044265/204674916-e1f25083-f567-4a2e-bca9-d0cf7f99f2d3.png">
+
 ---
 
 # Call per Second
