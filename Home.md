@@ -45,6 +45,25 @@ Note: The singleton is handy but `TFLCallLogger new` is available to use.
 
 Check the filters protocol that allow avoiding record unwanted calls.
 
+### What is the set of C functions called in Pharo World run loop?
+
+This is an usage example for above's API:
+```smalltalk
+TFLCallLogger resetInstance.
+TFLCallLogger instance start.
+TFLSignal install.
+
+"now, wait some time to record some FFI calls"
+
+TFLCallLogger instance stop.
+TFLSignal uninstall.
+
+"inspect the set:"
+(TFLCallLogger instance recordings collect: #functionName as: Set) sorted.
+"... or inspect the samples grouped as a dictionary:"
+TFLCallLogger instance recordings groupedBy: #functionName```
+```
+
 
 ## Call Logger Spec UI
 
@@ -106,6 +125,7 @@ Easy steps to use it:
 6. Check a file that is created on the current working directory, with the recorded calls.
 
 ---
+
 
 # Install
 
